@@ -48,3 +48,19 @@ To provide customers with a convenient online shopping experience while simplify
 ANAND SUPERMARKET
 
 **Technology | Convenience | Customer Satisfaction**
+# ANAND SUPERMARKET
+
+An online shopping platform developed for ANAND SUPERMARKET.
+
+## Checkout Page
+
+![ANAND Supermarket Checkout](screenshots/checkout.png)
+
+## Features
+- Product catalogue
+- Shopping cart
+- Product search
+- Delivery fee calculation
+- Customer checkout
+- Order tracking
+- Payment options
