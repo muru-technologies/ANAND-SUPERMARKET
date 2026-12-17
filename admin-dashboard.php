@@ -4,7 +4,10 @@
 ?>
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head> 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+ 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ANAND | Admin Dashboard</title>
@@ -105,20 +108,49 @@
             box-shadow: 0 4px 15px #00000008;
         }
 
-        .stat-card p {
-            color: #788397;
-            margin-bottom: 12px;
-        }
+      
+.stat-card {
+    background: linear-gradient(135deg, #ffffff, #f0f5ff);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e4ebf5;
+    box-shadow: 0 8px 25px rgba(16, 43, 80, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
 
-        .stat-card h2 {
-            font-size: 27px;
-            color: #102b50;
-        }
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(16, 43, 80, 0.14);
+}
 
-        .stat-card .icon {
-            font-size: 25px;
-            margin-bottom: 12px;
-        }
+.stat-card p {
+    color: #788397;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    color: #102b50;
+    margin: 0;
+    font-weight: 800;
+}
+
+.stat-card .icon {
+    font-size: 27px;
+    margin-bottom: 14px;
+    background: #e8f0ff;
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 
         .content-card {
             background: white;
@@ -414,6 +446,236 @@
     </section>
 
 </main>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:22px;margin:30px 0;">
+
+    <div style="background:white;padding:25px;border-radius:15px;box-shadow:0 4px 15px #00000010;">
+        <h3 style="color:#102b50;margin-bottom:20px;">Monthly Sales Performance</h3>
+        <canvas id="salesChart"></canvas>
+    </div>
+
+    <div style="background:white;padding:25px;border-radius:15px;box-shadow:0 4px 15px #00000010;">
+        <h3 style="color:#102b50;margin-bottom:20px;">Order Status</h3>
+        <canvas id="ordersChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+new Chart(document.getElementById('salesChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Sales (KSh)',
+            data: [45000, 62000, 55000, 80000, 95000, 110000],
+            backgroundColor: '#2875d7',
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: true } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+new Chart(document.getElementById('ordersChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Completed', 'Pending', 'Cancelled'],
+        datasets: [{
+            data: [65, 25, 10],
+            backgroundColor: ['#16a36a', '#f2ae35', '#e64c4c']
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom' } }
+    }
+});
+</script>
+
+<div style="background:white;padding:25px;border-radius:15px;margin:25px 0;box-shadow:0 4px 15px #00000010;">
+    <h3 style="color:#102b50;margin-bottom:20px;">Revenue Growth Trend</h3>
+    <canvas id="revenueChart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [{
+            label: 'Revenue (KSh)',
+            data: [30000, 42000, 38000, 55000, 67000, 72000,
+                   85000, 79000, 95000, 105000, 115000, 130000],
+            borderColor: '#2875d7',
+            backgroundColor: 'rgba(40,117,215,0.15)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: true } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+<div style="background:white;padding:25px;border-radius:15px;margin:25px 0;box-shadow:0 4px 15px #00000010;">
+    <h3 style="color:#102b50;margin-bottom:20px;">Revenue Growth Trend</h3>
+    <canvas id="revenueChart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [{
+            label: 'Revenue (KSh)',
+            data: [30000, 42000, 38000, 55000, 67000, 72000,
+                   85000, 79000, 95000, 105000, 115000, 130000],
+            borderColor: '#2875d7',
+            backgroundColor: 'rgba(40,117,215,0.15)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: true } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+<div style="background:white;padding:25px;border-radius:15px;margin:25px 0;box-shadow:0 4px 15px #00000010;">
+    <h3 style="color:#102b50;margin-bottom:20px;">Revenue Growth Trend</h3>
+    <canvas id="revenueChart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [{
+            label: 'Revenue (KSh)',
+            data: [30000, 42000, 38000, 55000, 67000, 72000,
+                   85000, 79000, 95000, 105000, 115000, 130000],
+            borderColor: '#2875d7',
+            backgroundColor: 'rgba(40,117,215,0.15)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: true } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+<div style="background:white;padding:25px;border-radius:15px;margin:25px 0;box-shadow:0 4px 15px #00000010;">
+    <h3 style="color:#102b50;margin-bottom:20px;">Revenue Growth Trend</h3>
+    <canvas id="revenueChart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [{
+            label: 'Revenue (KSh)',
+            data: [30000, 42000, 38000, 55000, 67000, 72000,
+                   85000, 79000, 95000, 105000, 115000, 130000],
+            borderColor: '#2875d7',
+            backgroundColor: 'rgba(40,117,215,0.15)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: true } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+<div style="background:white;padding:25px;border-radius:15px;margin:25px 0;box-shadow:0 4px 15px #00000010;">
+    <h3 style="color:#102b50;margin-bottom:20px;">Revenue Growth Trend</h3>
+    <canvas id="revenueChart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [{
+            label: 'Revenue (KSh)',
+            data: [30000, 42000, 38000, 55000, 67000, 72000,
+                   85000, 79000, 95000, 105000, 115000, 130000],
+            borderColor: '#2875d7',
+            backgroundColor: 'rgba(40,117,215,0.15)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: true } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+<div style="background:white;padding:25px;border-radius:15px;margin:25px 0;box-shadow:0 4px 15px #00000010;">
+    <h3 style="color:#102b50;margin-bottom:20px;">Revenue Growth Trend</h3>
+    <canvas id="revenueChart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [{
+            label: 'Revenue (KSh)',
+            data: [30000, 42000, 38000, 55000, 67000, 72000,
+                   85000, 79000, 95000, 105000, 115000, 130000],
+            borderColor: '#2875d7',
+            backgroundColor: 'rgba(40,117,215,0.15)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: true } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
 
 </body>
 </html>
