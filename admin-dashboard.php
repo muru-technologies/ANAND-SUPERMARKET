@@ -7,6 +7,128 @@
   <head> 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
+<style>
+/* ANAND Dashboard Upgrade */
+.dashboard-upgrades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin: 28px 0;
+}
+
+.upgrade-panel {
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(16,43,80,.07);
+    border: 1px solid #e8edf5;
+}
+
+.upgrade-panel h3 {
+    color: #102b50;
+    margin: 0 0 20px;
+    font-size: 19px;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.quick-action {
+    text-decoration: none;
+    padding: 17px;
+    border-radius: 12px;
+    background: #f1f6ff;
+    color: #102b50;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.quick-action:hover {
+    background: #dceaff;
+    transform: translateY(-3px);
+}
+
+.quick-action span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.notification-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-icon {
+    background: #eaf1ff;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.notification-item p {
+    margin: 0;
+    color: #26364d;
+    font-size: 14px;
+}
+
+.notification-item small {
+    color: #8994a5;
+}
+
+.stock-alert {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: #fff5e9;
+    color: #704512;
+}
+
+.stock-alert strong {
+    color: #d97706;
+}
+
+.stock-alert.critical {
+    background: #fff0f0;
+    color: #8d2626;
+}
+
+.stock-alert.critical strong {
+    color: #dc2626;
+}
+
+.dismiss-btn {
+    border: none;
+    background: #edf2fa;
+    color: #102b50;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+@media(max-width: 750px) {
+    .dashboard-upgrades {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
  
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -675,6 +797,144 @@ new Chart(document.getElementById('revenueChart'), {
     }
 });
 </script>
+
+<div class="dashboard-upgrades">
+
+    <!-- QUICK ACTIONS -->
+    <div class="upgrade-panel">
+        <h3>⚡ Quick Actions</h3>
+
+        <div class="quick-actions">
+            <a href="inventory.php" class="quick-action">
+                <span>📦</span>
+                Manage Inventory
+            </a>
+
+            <a href="orders.php" class="quick-action">
+                <span>🛒</span>
+                View Orders
+            </a>
+
+            <a href="customers.php" class="quick-action">
+                <span>👥</span>
+                Customers
+            </a>
+
+            <a href="deliveries.php" class="quick-action">
+                <span>🚚</span>
+                Deliveries
+            </a>
+
+            <a href="payments.php" class="quick-action">
+                <span>💳</span>
+                Payments
+            </a>
+
+            <a href="index.php" class="quick-action">
+                <span>🌐</span>
+                View Website
+            </a>
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="upgrade-panel">
+        <h3>🔔 Recent Notifications</h3>
+
+        <div id="notificationList">
+
+            <div class="notification-item">
+                <span class="notification-icon">🛍️</span>
+                <div>
+                    <p><strong>New order received</strong></p>
+                    <small>Demo notification · Today</small>
+                </div>
+            </div>
+
+            <div class="notification-item">
+                <span class="notification-icon">💰</span>
+                <div>
+                    <p><strong>Payment recorded</strong></p>
+                    <small>Demo transaction · Today</small>
+                </div>
+            </div>
+
+            <div class="notification-item">
+                <span class="notification-icon">🚚</span>
+                <div>
+                    <p><strong>Delivery update</strong></p>
+                    <small>Demo delivery · Today</small>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="dismiss-btn" onclick="clearNotifications()">
+            Clear notifications
+        </button>
+    </div>
+
+    <!-- LOW STOCK ALERTS -->
+    <div class="upgrade-panel">
+        <h3>⚠️ Low Stock Alerts</h3>
+
+        <div id="stockAlerts">
+            <div class="stock-alert critical">
+                <span>Cooking Oil 1L</span>
+                <strong>3 left</strong>
+            </div>
+
+            <div class="stock-alert">
+                <span>Maize Flour 2kg</span>
+                <strong>8 left</strong>
+            </div>
+
+            <div class="stock-alert">
+                <span>Rice 5kg</span>
+                <strong>6 left</strong>
+            </div>
+
+            <div class="stock-alert critical">
+                <span>Sugar 2kg</span>
+                <strong>2 left</strong>
+            </div>
+        </div>
+
+        <a href="inventory.php" class="quick-action"
+           style="display:inline-block;margin-top:10px;">
+            View All Inventory →
+        </a>
+    </div>
+
+    <!-- SYSTEM SUMMARY -->
+    <div class="upgrade-panel">
+        <h3>📊 System Overview</h3>
+
+        <div style="padding:12px 0;border-bottom:1px solid #edf0f5;">
+            <strong>Website Status</strong>
+            <span style="float:right;color:#16a36a;">● Online</span>
+        </div>
+
+        <div style="padding:12px 0;border-bottom:1px solid #edf0f5;">
+            <strong>Inventory Management</strong>
+            <span style="float:right;color:#16a36a;">● Active</span>
+        </div>
+
+        <div style="padding:12px 0;">
+            <strong>Payment Integration</strong>
+            <span style="float:right;color:#d97706;">● Pending</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function clearNotifications() {
+    document.getElementById("notificationList").innerHTML =
+        "<p style='color:#788397;'>No notifications to display.</p>";
+}
+</script>
+</body>
 
 
 </body>
