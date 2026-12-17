@@ -1,5 +1,6 @@
 
 # 🛒 ANAND SUPERMARKET
+![ANAND SUPERMARKET Homepage](anand-homepage.png)
 
 ### Your Trusted Online Shopping Partner
 
