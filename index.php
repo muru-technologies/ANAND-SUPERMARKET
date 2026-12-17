@@ -212,36 +212,160 @@
 </section>
 
 <!-- PRODUCTS -->
+<div class="search-container">
+    <input type="text" id="search-input"
+    placeholder="🔍 Search for products...">
 
 <section class="products-section" id="products">
-    <div class="section-heading">
-        <span>OUR BEST SELECTION</span>
-        <h2>Popular Products</h2>
-        <p>Fresh groceries and household essentials at great prices.</p>
+    <h2>Shop Our Products</h2>
+    <p>Everything you need, all in one place.</p>
+
+    <input type="text" id="search-input"
+    placeholder="🔍 Search products...">
+
+    <div class="categories">
+        <button onclick="filterProducts('All')">All</button>
+        <button onclick="filterProducts('Food')">Food</button>
+        <button onclick="filterProducts('Drinks')">Drinks</button>
+        <button onclick="filterProducts('Dairy')">Dairy</button>
+        <button onclick="filterProducts('Snacks')">Snacks</button>
+        <button onclick="filterProducts('Household')">Household</button>
+        <button onclick="filterProducts('Personal Care')">Personal Care</button>
+        <button onclick="filterProducts('Fruits & Vegetables')">Fresh Produce</button>
     </div>
 
-    <div class="product-grid">
+    <div class="product-grid" id="product-grid"></div>
+</section>
 
-        <div class="product-card">
-            <span class="discount">HOT DEAL</span>
-            <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=500" alt="Maize flour">
-            <div class="product-info">
-                <small>Unga & Cereals</small>
-                <h3>Jogoo Maize Flour 2kg</h3>
-                <p class="price">KSh 160</p>
-                <button onclick="addToCart('Jogoo Maize Flour 2kg',160)">Add to Cart +</button>
-            </div>
+<section class="cart-section" id="cart">
+    <h2>🛒 My Shopping Cart</h2>
+
+    <div id="cart-items">
+        <p>Your shopping cart is empty.</p>
+    </div>
+
+    <div class="cart-total">
+        <h3>Total: KSh <span id="cart-total">0</span></h3>
+    </div>
+
+    <button onclick="clearCart()" class="clear-btn">
+        Clear Cart
+    </button>
+
+    <a href="checkout.php" class="checkout-btn">
+        Proceed to Checkout →
+    </a>
+</section>
+
+
+<script>
+const products = [
+    {name:"Jogoo Maize Flour 2kg",price:180,category:"Food"},
+    {name:"Soko Maize Flour 2kg",price:175,category:"Food"},
+    {name:"Pembe Maize Flour 2kg",price:170,category:"Food"},
+    {name:"Wheat Flour 2kg",price:190,category:"Food"},
+    {name:"Pishori Rice 2kg",price:350,category:"Food"},
+    {name:"Basmati Rice 2kg",price:420,category:"Food"},
+    {name:"Sugar 2kg",price:340,category:"Food"},
+    {name:"Salt 1kg",price:60,category:"Food"},
+    {name:"Cooking Oil 1L",price:280,category:"Food"},
+    {name:"Green Grams 1kg",price:180,category:"Food"},
+    {name:"Beans 1kg",price:160,category:"Food"},
+    {name:"Tea Leaves 500g",price:250,category:"Food"},
+    {name:"Tomato Paste",price:100,category:"Food"},
+    {name:"Spaghetti 500g",price:120,category:"Food"},
+
+    {name:"Fresh Milk 500ml",price:65,category:"Dairy"},
+    {name:"Fresh Milk 1L",price:110,category:"Dairy"},
+    {name:"Mala 500ml",price:100,category:"Dairy"},
+    {name:"Yoghurt 500ml",price:150,category:"Dairy"},
+    {name:"Butter 250g",price:220,category:"Dairy"},
+
+    {name:"Bread",price:70,category:"Food"},
+    {name:"Brown Bread",price:80,category:"Food"},
+    {name:"Eggs Tray",price:450,category:"Food"},
+    {name:"Digestive Biscuits",price:120,category:"Snacks"},
+    {name:"Potato Crisps",price:80,category:"Snacks"},
+    {name:"Chocolate Bar",price:100,category:"Snacks"},
+    {name:"Sweets",price:30,category:"Snacks"},
+
+    {name:"Coca-Cola 500ml",price:80,category:"Drinks"},
+    {name:"Fanta 500ml",price:80,category:"Drinks"},
+    {name:"Sprite 500ml",price:80,category:"Drinks"},
+    {name:"Bottled Water 1L",price:60,category:"Drinks"},
+    {name:"Orange Juice 1L",price:180,category:"Drinks"},
+
+    {name:"Tomatoes 1kg",price:100,category:"Fruits & Vegetables"},
+    {name:"Onions 1kg",price:120,category:"Fruits & Vegetables"},
+    {name:"Potatoes 1kg",price:100,category:"Fruits & Vegetables"},
+    {name:"Carrots 1kg",price:100,category:"Fruits & Vegetables"},
+    {name:"Bananas 1kg",price:120,category:"Fruits & Vegetables"},
+    {name:"Apples 1kg",price:250,category:"Fruits & Vegetables"},
+    {name:"Sukuma Wiki",price:30,category:"Fruits & Vegetables"},
+
+    {name:"Omo Detergent 1kg",price:250,category:"Household"},
+    {name:"Sunlight Soap",price:100,category:"Household"},
+    {name:"Dishwashing Liquid",price:150,category:"Household"},
+    {name:"Toilet Tissue Pack",price:180,category:"Household"},
+    {name:"Bleach 1L",price:150,category:"Household"},
+
+    {name:"Colgate Toothpaste",price:150,category:"Personal Care"},
+    {name:"Toothbrush",price:80,category:"Personal Care"},
+    {name:"Body Lotion",price:250,category:"Personal Care"},
+    {name:"Petroleum Jelly",price:120,category:"Personal Care"},
+    {name:"Shampoo",price:250,category:"Personal Care"},
+    {name:"Sanitary Towels",price:150,category:"Personal Care"},
+    {name:"Deodorant",price:280,category:"Personal Care"}
+];
+
+let selectedCategory = "All";
+
+function displayProducts() {
+    const search = document.getElementById("search-input").value.toLowerCase();
+    const grid = document.getElementById("product-grid");
+
+  
+const icons = {
+    "Food": "🌾",
+    "Dairy": "🥛",
+    "Snacks": "🍿",
+    "Drinks": "🥤",
+    "Household": "🧹",
+    "Personal Care": "🧴",
+    "Fruits & Vegetables": "🥑"
+};
+
+grid.innerHTML = filtered.length ? filtered.map(product => `
+    <div class="product-card">
+        <div class="product-image">
+            ${icons[product.category] || "🛒"}
         </div>
 
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500" alt="Rice">
-            <div class="product-info">
-                <small>Rice & Grains</small>
-                <h3>Pishori Rice 2kg</h3>
-                <p class="price">KSh 350</p>
-                <button onclick="addToCart('Pishori Rice 2kg',350)">Add to Cart +</button>
-            </div>
-        </div>
+        <span class="product-category">${product.category}</span>
+
+        <h3>${product.name}</h3>
+
+        <p class="product-price">
+            KSh ${product.price}
+        </p>
+
+        <button onclick="addToCart('${product.name}',${product.price})">
+            🛒 Add to Cart
+        </button>
+    </div>
+`).join("") : "<p>No matching products found.</p>";
+ 
+
+function filterProducts(category) {
+    selectedCategory = category;
+    displayProducts();
+}
+
+document.getElementById("search-input").addEventListener("input", displayProducts);
+
+displayProducts();
+</script>
+
 
         <div class="product-card">
             <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Beans">
@@ -412,12 +536,18 @@
 <script src="script.js"></script>
 
 function addToCart(name, price) {
-    let cart = JSON.parse(localStorage.getItem("anandCart")) || [];
 
-    let existing = cart.find(item => item.name === name);
+let cart = JSON.parse(localStorage.getItem("anandCart")) || [];
 
-    if (existing) {
-        existing.quantity++;
+function saveCart() {
+    localStorage.setItem("anandCart", JSON.stringify(cart));
+}
+
+function addToCart(name, price) {
+    let item = cart.find(p => p.name === name);
+
+    if (item) {
+        item.quantity++;
     } else {
         cart.push({
             name: name,
@@ -426,10 +556,178 @@ function addToCart(name, price) {
         });
     }
 
-    localStorage.setItem("anandCart", JSON.stringify(cart));
-
-    alert(name + " added to your shopping cart!");
+    saveCart();
+    displayCart();
+    alert(name + " added to cart!");
 }
 
+function displayCart() {
+    const container = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("cart-total");
+
+    if (!container || !totalDisplay) return;
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p>Your shopping cart is empty.</p>";
+        totalDisplay.textContent = "0";
+        return;
+    }
+
+    let total = 0;
+
+    container.innerHTML = cart.map((item, index) => {
+        total += item.price * item.quantity;
+
+        return `
+        <div class="cart-item">
+            <strong>${item.name}</strong>
+            <p>KSh ${item.price} each</p>
+
+            <button onclick="changeQuantity(${index}, -1)">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity(${index}, 1)">+</button>
+
+            <button onclick="removeItem(${index})">Remove</button>
+        </div>
+        `;
+    }).join("");
+
+    totalDisplay.textContent = total.toLocaleString();
+}
+
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+    displayCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    saveCart();
+    displayCart();
+}
+
+function clearCart() {
+    cart = [];
+    saveCart();
+    displayCart();
+}
+
+displayCart();
+   
+}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("search-input");
+
+    searchInput.addEventListener("input", function () {
+
+        let searchValue = this.value.toLowerCase();
+
+        const products = document.querySelectorAll(".product-card");
+
+        products.forEach(function(product) {
+
+            let productName = product.innerText.toLowerCase();
+
+            if (productName.includes(searchValue)) {
+                product.style.display = "";
+            } else {
+                product.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
+
+let cart = JSON.parse(localStorage.getItem("anandCart")) || [];
+
+function saveCart() {
+    localStorage.setItem("anandCart", JSON.stringify(cart));
+}
+
+function addToCart(name, price) {
+    let item = cart.find(p => p.name === name);
+
+    if (item) {
+        item.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    displayCart();
+    alert(name + " added to cart!");
+}
+
+function displayCart() {
+    const container = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("cart-total");
+
+    if (!container || !totalDisplay) return;
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p>Your shopping cart is empty.</p>";
+        totalDisplay.textContent = "0";
+        return;
+    }
+
+    let total = 0;
+
+    container.innerHTML = cart.map((item, index) => {
+        total += item.price * item.quantity;
+
+        return `
+        <div class="cart-item">
+            <strong>${item.name}</strong>
+            <p>KSh ${item.price} each</p>
+            <button onclick="changeQuantity(${index}, -1)">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity(${index}, 1)">+</button>
+            <button onclick="removeItem(${index})">Remove</button>
+        </div>`;
+    }).join("");
+
+    totalDisplay.textContent = total.toLocaleString();
+}
+
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+    displayCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    saveCart();
+    displayCart();
+}
+
+function clearCart() {
+    cart = [];
+    saveCart();
+    displayCart();
+}
+
+displayCart();
+
+</script>
 </body>
 </html>
