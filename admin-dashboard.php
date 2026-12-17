@@ -936,6 +936,131 @@ function clearNotifications() {
 </script>
 </body>
 
+<!-- QUICK ACTIONS -->
+<div style="background:white;padding:25px;border-radius:16px;margin:25px 0;box-shadow:0 5px 20px rgba(16,43,80,.07);">
+
+    <h3 style="color:#102b50;margin-bottom:20px;">⚡ Quick Actions</h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;">
+
+        <a href="inventory.php" style="text-decoration:none;background:#edf4ff;padding:20px;border-radius:12px;color:#102b50;font-weight:bold;">
+            📦<br>Manage Inventory
+        </a>
+
+        <a href="orders.php" style="text-decoration:none;background:#edf4ff;padding:20px;border-radius:12px;color:#102b50;font-weight:bold;">
+            🛒<br>View Orders
+        </a>
+
+        <a href="customers.php" style="text-decoration:none;background:#edf4ff;padding:20px;border-radius:12px;color:#102b50;font-weight:bold;">
+            👥<br>Customers
+        </a>
+
+        <a href="deliveries.php" style="text-decoration:none;background:#edf4ff;padding:20px;border-radius:12px;color:#102b50;font-weight:bold;">
+            🚚<br>Deliveries
+        </a>
+
+        <a href="payments.php" style="text-decoration:none;background:#edf4ff;padding:20px;border-radius:12px;color:#102b50;font-weight:bold;">
+            💳<br>Payments
+        </a>
+
+    </div>
+</div>
+
+<!-- RECENT NOTIFICATIONS -->
+<div style="background:white;padding:25px;border-radius:16px;margin:25px 0;box-shadow:0 5px 20px rgba(16,43,80,.07);">
+
+    <h3 style="color:#102b50;margin-bottom:20px;">🔔 Recent Notifications</h3>
+
+    <div style="display:flex;gap:15px;padding:15px 0;border-bottom:1px solid #edf0f5;">
+        <span style="font-size:25px;">🛍️</span>
+        <div>
+            <strong>New Order Received</strong>
+            <p style="color:#788397;margin:5px 0;">A new customer order has been recorded.</p>
+            <small style="color:#999;">Today · Demo notification</small>
+        </div>
+    </div>
+
+    <div style="display:flex;gap:15px;padding:15px 0;border-bottom:1px solid #edf0f5;">
+        <span style="font-size:25px;">💰</span>
+        <div>
+            <strong>Payment Update</strong>
+            <p style="color:#788397;margin:5px 0;">A payment transaction is awaiting confirmation.</p>
+            <small style="color:#999;">Today · Demo notification</small>
+        </div>
+    </div>
+
+    <div style="display:flex;gap:15px;padding:15px 0;">
+        <span style="font-size:25px;">🚚</span>
+        <div>
+            <strong>Delivery Update</strong>
+            <p style="color:#788397;margin:5px 0;">A delivery is ready for dispatch.</p>
+            <small style="color:#999;">Today · Demo notification</small>
+        </div>
+    </div>
+
+</div>
+
+<!-- LOW STOCK ALERTS -->
+<div style="background:white;padding:25px;border-radius:16px;margin:25px 0;box-shadow:0 5px 20px rgba(16,43,80,.07);">
+
+    <h3 style="color:#102b50;margin-bottom:20px;">⚠️ Low Stock Alerts</h3>
+
+    <div style="display:flex;justify-content:space-between;padding:15px;background:#fff0f0;border-radius:10px;margin-bottom:12px;">
+        <span>Cooking Oil 1L</span>
+        <strong style="color:#dc2626;">3 units left</strong>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding:15px;background:#fff8e8;border-radius:10px;margin-bottom:12px;">
+        <span>Maize Flour 2kg</span>
+        <strong style="color:#d97706;">8 units left</strong>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding:15px;background:#fff0f0;border-radius:10px;margin-bottom:12px;">
+        <span>Sugar 2kg</span>
+        <strong style="color:#dc2626;">2 units left</strong>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding:15px;background:#fff8e8;border-radius:10px;">
+        <span>Rice 5kg</span>
+        <strong style="color:#d97706;">6 units left</strong>
+    </div>
+
+    <a href="inventory.php" style="display:inline-block;margin-top:20px;background:#102b50;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;">
+        Manage Inventory →
+    </a>
+
+</div>
+
+<!-- SYSTEM OVERVIEW -->
+<div style="background:white;padding:25px;border-radius:16px;margin:25px 0;box-shadow:0 5px 20px rgba(16,43,80,.07);">
+
+    <h3 style="color:#102b50;margin-bottom:20px;">📊 System Overview</h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;">
+
+        <div style="padding:20px;background:#edf8f1;border-radius:12px;">
+            <h4 style="color:#166534;">Website Status</h4>
+            <p style="color:#16a34a;font-weight:bold;">● Online</p>
+        </div>
+
+        <div style="padding:20px;background:#edf4ff;border-radius:12px;">
+            <h4 style="color:#102b50;">Inventory System</h4>
+            <p style="color:#2875d7;font-weight:bold;">● Active</p>
+        </div>
+
+        <div style="padding:20px;background:#fff8e8;border-radius:12px;">
+            <h4 style="color:#854d0e;">Payment Integration</h4>
+            <p style="color:#d97706;font-weight:bold;">● Pending</p>
+        </div>
+
+        <div style="padding:20px;background:#f3efff;border-radius:12px;">
+            <h4 style="color:#5b21b6;">Admin Dashboard</h4>
+            <p style="color:#7c3aed;font-weight:bold;">● Available</p>
+        </div>
+
+    </div>
+</div>
+
 
 </body>
 </html>
