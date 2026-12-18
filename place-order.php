@@ -50,7 +50,7 @@ if (!$stmt) {
 }
 
 $stmt->bind_param(
-    "sssddss"
+    "sssddss",
     $name,
     $phone,
     $location,
