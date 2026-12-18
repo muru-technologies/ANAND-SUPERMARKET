@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -210,6 +211,163 @@
     <div class="offer-icon">🛍️</div>
 
 </section>
+
+<!-- ANAND SUPERMARKET HERO -->
+<section class="anand-hero">
+    <div class="anand-hero-content">
+        <h1>Healthy Week Specials</h1>
+        <p>
+            Fresh groceries, quality products and amazing
+            prices delivered straight to your doorstep.
+        </p>
+        <a href="#products" class="anand-shop-btn">
+            Shop Now →
+        </a>
+    </div>
+</section>
+
+<!-- SHOP BY CATEGORY -->
+<section class="anand-section">
+    <div class="anand-heading">
+        <h2>Shop By Category</h2>
+    </div>
+
+    <div class="anand-categories">
+
+        <div class="anand-category">
+            <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400"
+                 alt="Fresh fruits">
+            <h3>Fresh Fruits</h3>
+        </div>
+
+        <div class="anand-category">
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400"
+                 alt="Fresh vegetables">
+            <h3>Vegetables</h3>
+        </div>
+
+        <div class="anand-category">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400"
+                 alt="Bakery products">
+            <h3>Bakery</h3>
+        </div>
+
+        <div class="anand-category">
+            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400"
+                 alt="Milk products">
+            <h3>Dairy Products</h3>
+        </div>
+
+        <div class="anand-category">
+            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400"
+                 alt="Groceries">
+            <h3>Groceries</h3>
+        </div>
+
+        <div class="anand-category">
+            <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400"
+                 alt="Fresh meat">
+            <h3>Fresh Meat</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- SPECIAL OFFER -->
+<section class="anand-section">
+    <div class="anand-offer">
+        <div>
+            <h2>Freshness You Can Trust!</h2>
+            <p>
+                Shop your everyday essentials at ANAND
+                SUPERMARKET. Quality shopping made easy.
+            </p>
+        </div>
+
+        <a href="#products" class="anand-shop-btn">
+            Explore Products →
+        </a>
+    </div>
+</section>
+
+<!-- ANAND FRESH MARKET GALLERY -->
+
+<section class="anand-section">
+
+    <div class="anand-heading">
+        <h2>Explore Our Fresh Market</h2>
+    </div>
+
+    <div class="anand-gallery">
+
+        <div class="anand-gallery-card">
+            <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=600" alt="Fresh fruits">
+            <div class="anand-gallery-info">
+                <h3>Fresh Fruits</h3>
+                <p>Fresh and delicious everyday.</p>
+            </div>
+        </div>
+
+        <div class="anand-gallery-card">
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600" alt="Vegetables">
+            <div class="anand-gallery-info">
+                <h3>Fresh Vegetables</h3>
+                <p>Healthy choices for your family.</p>
+            </div>
+        </div>
+
+        <div class="anand-gallery-card">
+            <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600" alt="Meat">
+            <div class="anand-gallery-info">
+                <h3>Fresh Meat</h3>
+                <p>Quality meat products.</p>
+            </div>
+        </div>
+
+        <div class="anand-gallery-card">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" alt="Bread">
+            <div class="anand-gallery-info">
+                <h3>Bakery</h3>
+                <p>Freshly baked goodness.</p>
+            </div>
+        </div>
+
+        <div class="anand-gallery-card">
+            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600" alt="Milk">
+            <div class="anand-gallery-info">
+                <h3>Dairy Products</h3>
+                <p>Milk and dairy essentials.</p>
+            </div>
+        </div>
+
+        <div class="anand-gallery-card">
+            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600" alt="Corn">
+            <div class="anand-gallery-info">
+                <h3>Grains & Cereals</h3>
+                <p>Everyday kitchen essentials.</p>
+            </div>
+        </div>
+
+        <div class="anand-gallery-card">
+            <img src="https://images.unsplash.com/photo-1543255006-d6395b6f1171?w=600" alt="Groceries">
+            <div class="anand-gallery-info">
+                <h3>Daily Groceries</h3>
+                <p>Everything you need in one place.</p>
+            </div>
+        </div>
+
+        <div class="anand-gallery-card">
+            <img src="https://images.unsplash.com/photo-1532634896-26909d0d4b0a?w=600" alt="Beverages">
+            <div class="anand-gallery-info">
+                <h3>Drinks & Beverages</h3>
+                <p>Refresh yourself every day.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
 
 <!-- PRODUCTS -->
 <div class="search-container">
